@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import axios from 'axios';
 import { useRouter } from 'next/navigation';
+import Cookies from 'js-cookie';
 
 export default function LoginPage() {
     const [email, setEmail] = useState('');
@@ -22,8 +23,8 @@ export default function LoginPage() {
                 password,
             });
 
-            // Token'ı (şimdilik) localStorage'a kaydedelim
-            localStorage.setItem('token', response.data.token);
+            // Token'ı 1 saat geçerli olacak şekilde cookie'ye kaydet
+            Cookies.set('token', response.data.token, { expires: 1/24 }); // 1/24 gün = 1 saat
 
             // Dashboard sayfasına yönlendir
             router.push('/dashboard');
